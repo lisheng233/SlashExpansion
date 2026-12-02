@@ -1,12 +1,16 @@
 package com.lisheng.slashexpansion.registry;
 
 import com.lisheng.slashexpansion.SlashExpansion;
+import com.lisheng.slashexpansion.compat.ToxicSwordCompat;
+import com.lisheng.slashexpansion.config.SlashExpansionConfig;
 import com.lisheng.slashexpansion.specialattack.*;
 import com.lisheng.slashexpansion.util.DamageCalculator;
 import mods.flammpfeil.slashblade.SlashBlade;
 import mods.flammpfeil.slashblade.init.DefaultResources;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import mods.flammpfeil.slashblade.util.AttackManager;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -28,6 +32,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 WanJianGuiZong.doSlash(entity, false, damage);
                             })
@@ -61,6 +69,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 Senbonzakura.doSlash(entity, false, damage);
                             })
@@ -94,6 +106,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 RiftSlash.doSlash(entity, false, damage);
                             })
@@ -127,6 +143,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 FrostDomain.doSlash(entity, false, damage);
                             })
@@ -160,6 +180,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 Inferno.doSlash(entity, false, damage);
                             })
@@ -197,6 +221,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 ZhanTianBaJianShu.doSlash(entity, false, damage);
                             })
@@ -230,6 +258,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 JianDangBaHuang.doSlash(entity, false, damage);
                             })
@@ -263,6 +295,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 GengJinJianJue.doSlash(entity, false, damage);
                             })
@@ -296,6 +332,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 QiShaJianJie.doSlash(entity, false, damage);
                             })
@@ -333,6 +373,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 BloodMoonSlash.doSlash(entity, false, damage);
                             })
@@ -366,6 +410,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 ThorsWrath.doSlash(entity, false, damage);
                             })
@@ -399,6 +447,10 @@ public class SlashExpansionComboStateRegistry {
                     .addTickAction(ComboState.TimeLineTickAction.getBuilder()
                             .put(2, (entity) -> AttackManager.doSlash(entity, -30F, Vec3.ZERO, false, false, 0.1F))
                             .put(3, (entity) -> {
+                                // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+                                if (entity instanceof Player player) {
+                                    ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+                                }
                                 float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
                                 ImmovableKing.doSlash(entity, false, damage);
                             })

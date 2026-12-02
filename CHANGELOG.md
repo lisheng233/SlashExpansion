@@ -2,6 +2,13 @@
 
 ## 2.1
 
+### Added
+
+- Optional integration with **Toxic Sword 1.3.0+** (by MCdestined): the moment any SA activates,
+  nearby animals and aquatic mobs are harvested (252 player-attack damage each, radius 6 by
+  default). Fully optional — without Toxic Sword the mod behaves exactly as before.
+  Config: `compat.toxicSwordHarvest` (on by default), `compat.harvestRadius` (0-32).
+
 ### Fixed
 
 - **Server freeze from phantom sword entities.** The summoned swords of Wan Jian Gui Zong

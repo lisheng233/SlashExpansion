@@ -182,6 +182,16 @@ All 12 SEs are crafted; check JEI or the recipe book. Recipes are fully configur
 
 ---
 
+## Optional integration: Toxic Sword
+
+With [Toxic Sword 1.3.0+](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword) installed (optional dependency),
+**the moment any SA activates** it harvests nearby animals and aquatic mobs (252 player-attack damage each):
+
+- Monsters are unaffected; your pets, teammates and tamed animals are skipped
+- Radius is 6 blocks by default (hard cap 32), configurable via `compat.harvestRadius`
+- Disable with `compat.toxicSwordHarvest = false`; without Toxic Sword installed the integration silently
+  disables itself and the mod works as usual
+
 ## Configuration
 
 Everything lives in **`config/slashexpansion-common.toml`** (generated on first launch).

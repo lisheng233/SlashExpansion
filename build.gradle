@@ -65,7 +65,16 @@ repositories {
     }
 }
 
+repositories {
+    // Toxic Sword 联动（可选依赖），教学见 FROM_MCdestined
+    flatDir { dirs 'libs' }
+}
+
 dependencies {
+    // Toxic Sword 联动 API（可选依赖，未安装时模组照常运作）
+    compileOnly fg.deobf('local:toxicsword:1.3.0')
+    runtimeOnly fg.deobf('local:toxicsword:1.3.0')
+
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     // ==========================================================

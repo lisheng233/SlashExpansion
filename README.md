@@ -182,6 +182,15 @@
 
 ---
 
+## 可选联动：Toxic Sword
+
+安装 [Toxic Sword 1.3.0+](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword)（可选依赖）后，
+**每次发动 SA 的瞬间**会收割玩家周围的动物与水生生物（每只受 252 点玩家攻击伤害）：
+
+- 怪物不受影响；你自己的宠物、同队生物、有主人的动物会被跳过
+- 半径默认 6 格（上限 32），可在配置 `compat.harvestRadius` 里改
+- 不想用就在 `compat.toxicSwordHarvest` 设为 `false`；未安装 Toxic Sword 时本联动自动停用，模组照常运作
+
 ## 配置
 
 所有可调项集中在 **`config/slashexpansion-common.toml`**（首次启动自动生成）。

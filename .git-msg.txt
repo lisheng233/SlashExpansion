@@ -1,0 +1,21 @@
+2.1: 实现 MCdestined 的 Toxic Sword 联动提案（可选依赖）
+
+提案（FROM_MCdestined.eml）：SA 发动时调用 Toxic Sword API 收割周围的
+动物与水生生物。Toxic Sword 1.3.0+（mod id: toxicsword）为非必需依赖。
+
+- libs/toxicsword-1.3.0.jar：从 CurseForge 下载（fileID 9948461），
+  flatDir + fg.deobf compileOnly/runtimeOnly（dev 环境可一并载入测试）
+- mods.toml：可选依赖声明 mandatory=false versionRange=[1.3.0,)
+- compat/ToxicSwordCompat：ModList 检查入口；
+  compat/ToxicSwordCalls：唯一 import Toxic Sword 的类（未安装时不触发类加载）
+- SA 接入点：12 个 SA 的 tick-3 生效 lambda 开头各调一次
+  ToxicSwordCompat.harvest（半径/开关可配，compat.toxicSwordHarvest /
+  compat.harvestRadius，默认开、6 格），满足"只调一次、不在受伤事件里调"
+- README（中/英）加联动章节；CHANGELOG 2.1 加条目
+
+验证：
+- build 通过，jar 内含 compat 类与已替换占位符的 mods.toml
+- dev 服务器（slashexpansion + toxicsword 同时加载）Done (2.5s)，
+  配置自动生成 [compat] 段
+- 未安装场景由 ModList.isLoaded 守卫 + 类隔离保证（按提案验收清单第 3 条，
+  建议玩家实测）
