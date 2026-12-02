@@ -1,6 +1,7 @@
 package com.lisheng.slashexpansion.entity;
 
 import com.lisheng.slashexpansion.registry.SlashExpansionEntities;
+import com.lisheng.slashexpansion.util.PhantomSwordTracker;
 import mods.flammpfeil.slashblade.entity.EntityAbstractSummonedSword;
 import mods.flammpfeil.slashblade.entity.Projectile;
 import mods.flammpfeil.slashblade.util.KnockBacks;
@@ -28,8 +29,15 @@ public class WanJianGuiZongSwordEntity extends EntityAbstractSummonedSword {
 
     public WanJianGuiZongSwordEntity(EntityType<? extends Projectile> entityTypeIn, Level worldIn) {
         super(entityTypeIn, worldIn);
+        PhantomSwordTracker.onCreated(worldIn);
         this.setPierce((byte) 0);
         this.setNoGravity(true);
+    }
+
+    @Override
+    public void onRemovedFromWorld() {
+        super.onRemovedFromWorld();
+        PhantomSwordTracker.onRemoved(level());
     }
 
     public static WanJianGuiZongSwordEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {

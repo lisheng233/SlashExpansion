@@ -1,5 +1,22 @@
 **Full Changelog**: https://github.com/lisheng233/SlashExpansion/compare/1.5...2.0
 
+## 2.1
+
+### Fixed
+
+- **Server freeze from phantom sword entities.** The summoned swords of Wan Jian Gui Zong
+  (up to 256), Geng Jin Jian Jue (up to 100) and Senbonzakura are SlashBlade swords that
+  perform a block ray trace *and* an entity ray trace every tick, and missed blades stick
+  around for another 100 ticks. A level-256 player casting Wan Jian Gui Zong alone kept
+  200+ ray-tracing entities alive, collapsing the server TPS.
+  - New `phantomSwordCap` config (default 64): spawning skips blades while the live count
+    is at the cap. The count survives chunk unload/reload.
+  - `maxSwords` config range narrowed from 1-4096 to 1-256.
+  - Senbonzakura no longer sends 2 cherry-leaf particle packets per sword per tick
+    (client-side petal visuals unchanged).
+
+**Full Changelog**: https://github.com/lisheng233/SlashExpansion/compare/1.5...2.0
+
 ## 2.0
 
 ### Fixed

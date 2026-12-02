@@ -1,6 +1,7 @@
 package com.lisheng.slashexpansion.entity;
 
 import com.lisheng.slashexpansion.registry.SlashExpansionEntities;
+import com.lisheng.slashexpansion.util.PhantomSwordTracker;
 import mods.flammpfeil.slashblade.entity.EntityAbstractSummonedSword;
 import mods.flammpfeil.slashblade.entity.Projectile;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,22 +15,19 @@ public class SenbonzakuraSwordEntity extends EntityAbstractSummonedSword {
 
     public SenbonzakuraSwordEntity(EntityType<? extends Projectile> entityTypeIn, Level worldIn) {
         super(entityTypeIn, worldIn);
+        PhantomSwordTracker.onCreated(worldIn);
         this.setPierce((byte) 3);
         this.setNoGravity(true);
     }
 
-    public static SenbonzakuraSwordEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {
-        return new SenbonzakuraSwordEntity(SlashExpansionEntities.SENBONZAKURA_SWORD.get(), worldIn);
+    @Override
+    public void onRemovedFromWorld() {
+        super.onRemovedFromWorld();
+        PhantomSwordTracker.onRemoved(level());
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.CHERRY_LEAVES,
-                this.getX(), this.getY(), this.getZ(),
-                2, 0.2, 0.2, 0.2, 0.1);
-        }
+    public static SenbonzakuraSwordEntity createInstance(PlayMessages.SpawnEntity packet, Level worldIn) {
+        return new SenbonzakuraSwordEntity(SlashExpansionEntities.SENBONZAKURA_SWORD.get(), worldIn);
     }
 
     @Override

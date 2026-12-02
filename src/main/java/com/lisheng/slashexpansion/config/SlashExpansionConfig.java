@@ -432,7 +432,7 @@ public final class SlashExpansionConfig {
         Sa.WanJianGuiZong.minSwords = B.comment("最少召唤剑数")
                 .defineInRange("minSwords", 10, 1, 4096);
         Sa.WanJianGuiZong.maxSwords = B.comment("最多召唤剑数（玩家经验等级越高剑越多）")
-                .defineInRange("maxSwords", 256, 1, 4096);
+                .defineInRange("maxSwords", 256, 1, 256);
         Sa.WanJianGuiZong.projectileSpeed = B.comment("幻影剑飞行速度")
                 .defineInRange("projectileSpeed", 2.0D, 0.0D, 100.0D);
         B.pop();
@@ -516,7 +516,7 @@ public final class SlashExpansionConfig {
         Sa.GengJinJianJue.minSwords = B.comment("最少剑数")
                 .defineInRange("minSwords", 1, 1, 4096);
         Sa.GengJinJianJue.maxSwords = B.comment("最多剑数")
-                .defineInRange("maxSwords", 100, 1, 4096);
+                .defineInRange("maxSwords", 100, 1, 256);
         Sa.GengJinJianJue.refinePerSword = B.comment("每多少级锻造数增加 1 把剑")
                 .defineInRange("refinePerSword", 10, 1, 100000);
         Sa.GengJinJianJue.nearRange = B.comment("杀敌数低于阈值时的索敌半径（格）")
@@ -604,14 +604,19 @@ public final class SlashExpansionConfig {
     public static final class Entities {
 
         public static final class GiantSlash {
-            private static ForgeConfigSpec.IntValue maxDistance;
+            private static ForgeConfigSpec.IntValue phantomSwordCap;
+    private static ForgeConfigSpec.IntValue maxDistance;
             private static ForgeConfigSpec.DoubleValue speedPerTick;
             private static ForgeConfigSpec.IntValue maxTicks;
             private static ForgeConfigSpec.IntValue damageCooldown;
             private static ForgeConfigSpec.DoubleValue verticalHitRange;
             private static ForgeConfigSpec.DoubleValue horizontalHitRange;
 
-            public static int maxDistance() {
+            public static int phantomSwordCap() {
+            return phantomSwordCap.get();
+        }
+
+        public static int maxDistance() {
                 return maxDistance.get();
             }
 
@@ -641,6 +646,8 @@ public final class SlashExpansionConfig {
         B.comment("自定义实体的参数").push("entities");
 
         B.comment("巨型剑气（斩天拔剑术 / 剑荡八荒）").push("giant_slash");
+        Entities.GiantSlash.phantomSwordCap = B.comment("同时存活的幻影剑上限（万剑归宗/千本樱/庚金剑诀共用）。", "SlashBlade 的召唤剑每 tick 都做射线检测，数量过多会拖垮 TPS；超限后新的剑不再生成。")
+                .defineInRange("phantomSwordCap", 64, 8, 512);
         Entities.GiantSlash.maxDistance = B.comment("最大飞行距离（格）")
                 .defineInRange("maxDistance", 64, 1, 1024);
         Entities.GiantSlash.speedPerTick = B.comment("每 tick 飞行距离（格）")

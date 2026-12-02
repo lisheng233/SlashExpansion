@@ -1,0 +1,12 @@
+2.1: 修复幻影剑实体导致的服务器卡死
+
+根因：万剑归宗（最多 256 把）/庚金剑诀（100 把）/千本樱的召唤剑继承 SlashBlade
+EntityAbstractSummonedSword，每把每 tick 做「方块射线检测 + 实体射线检测」，
+脱靶后插地存活 100 tick。高等级玩家一次万剑归宗即可维持 200+ 实体，TPS 崩塌。
+
+- 新增 PhantomSwordTracker：存活幻影剑并发预算（构造 +1 / onRemovedFromWorld -1，
+  区块卸载重载净变化为零），超限跳过生成；默认 64，配置键
+  entities.giant_slash.phantomSwordCap（8~512）
+- maxSwords 配置范围 1~4096 收窄为 1~256（万剑归宗/庚金剑诀）
+- 千本樱删除每 tick 每把 2 个樱花粒子包（客户端花瓣特效不变）
+- 版本号 2.0 -> 2.1；CHANGELOG 增加英文条目

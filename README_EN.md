@@ -313,6 +313,6 @@ Requires JDK 17 and the bundled Gradle wrapper:
 gradlew build
 ```
 
-Output: `build/libs/slashexpansion-1.20.1-2.0.jar`.
+Output: `build/libs/slashexpansion-1.20.1-2.1.jar`.
 
 </details>

@@ -2,6 +2,7 @@ package com.lisheng.slashexpansion.specialattack;
 
 import com.lisheng.slashexpansion.config.SlashExpansionConfig;
 import com.lisheng.slashexpansion.entity.WanJianGuiZongSwordEntity;
+import com.lisheng.slashexpansion.util.PhantomSwordTracker;
 import com.lisheng.slashexpansion.registry.SlashExpansionEntities;
 import com.lisheng.slashexpansion.vfx.SaVfx;
 import com.lisheng.slashexpansion.vfx.Vfx;
@@ -65,6 +66,11 @@ public class WanJianGuiZong {
 
     private static void spawnSword(Level world, LivingEntity owner, LivingEntity target,
                                    float damage, boolean critical, float speed) {
+        // 并发预算：存活幻影剑达到上限时跳过生成，防止 TPS 被射线检测吃光
+        if (PhantomSwordTracker.overCap(SlashExpansionConfig.Entities.GiantSlash.phantomSwordCap())) {
+            return;
+        }
+
         WanJianGuiZongSwordEntity sword = new WanJianGuiZongSwordEntity(
                 SlashExpansionEntities.WAN_JIAN_SWORD.get(), world);
 

@@ -313,6 +313,6 @@ screenEffectScale = 1.0       # 屏幕效果强度倍率
 gradlew build
 ```
 
-产物：`build/libs/slashexpansion-1.20.1-2.0.jar`。
+产物：`build/libs/slashexpansion-1.20.1-2.1.jar`。
 
 </details>
