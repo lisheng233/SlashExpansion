@@ -14,6 +14,16 @@
   - `maxSwords` config range narrowed from 1-4096 to 1-256.
   - Senbonzakura no longer sends 2 cherry-leaf particle packets per sword per tick
     (client-side petal visuals unchanged).
+- Hardening pass from code review:
+  - Rift Slash: `bladeCount` config range narrowed 1-360 to 1-64, and the ring now spawns
+    one blade per tick instead of all at once.
+  - Qi Sha Jian Jie: new `maxTicks` config (default 400) — the domain no longer lives
+    forever while the owner idles nearby without targets.
+  - Thor`s Wrath: paralysis records are now cleaned up (expired entries purged every 30s,
+    entries removed when the paralyzed target dies), fixing a slow memory leak.
+  - VFX scheduler: uncapped (gameplay) tasks now also have a hard limit of 512 queued tasks.
+  - Giant Slash / Qi Sha domain: damage-type registry lookups are cached instead of
+    queried every tick.
 
 **Full Changelog**: https://github.com/lisheng233/SlashExpansion/compare/1.5...2.0
 

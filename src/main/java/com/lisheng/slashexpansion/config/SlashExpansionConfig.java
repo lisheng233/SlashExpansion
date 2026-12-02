@@ -295,6 +295,7 @@ public final class SlashExpansionConfig {
             private static ForgeConfigSpec.IntValue maxHits;
             private static ForgeConfigSpec.IntValue hitInterval;
             private static ForgeConfigSpec.IntValue ownerLeashDistance;
+        private static ForgeConfigSpec.IntValue maxTicks;
 
             public static float damageMultiplier() {
                 return (float) (double) damageMultiplier.get();
@@ -324,7 +325,11 @@ public final class SlashExpansionConfig {
                 return hitInterval.get();
             }
 
-            public static int ownerLeashDistance() {
+            public static int maxTicks() {
+            return maxTicks.get();
+        }
+
+        public static int ownerLeashDistance() {
                 return ownerLeashDistance.get();
             }
         }
@@ -460,7 +465,7 @@ public final class SlashExpansionConfig {
         Sa.RiftSlash.dashVerticalSpeed = B.comment("冲刺垂直速度")
                 .defineInRange("dashVerticalSpeed", 0.5D, -100.0D, 100.0D);
         Sa.RiftSlash.bladeCount = B.comment("环形剑气数量（每把独立命中一次，数量直接乘算总伤害）")
-                .defineInRange("bladeCount", 8, 1, 360);
+                .defineInRange("bladeCount", 8, 1, 64);
         Sa.RiftSlash.projectileSpeed = B.comment("剑气飞行速度")
                 .defineInRange("projectileSpeed", 2.0D, 0.0D, 100.0D);
         B.pop();
@@ -547,6 +552,8 @@ public final class SlashExpansionConfig {
                 .defineInRange("hitInterval", 7, 1, 100000);
         Sa.QiShaJianJie.ownerLeashDistance = B.comment("玩家离领域超过该距离时领域消失（格）")
                 .defineInRange("ownerLeashDistance", 64, 1, 2048);
+        Sa.QiShaJianJie.maxTicks = B.comment("领域最长存活时间（tick），兜底防止 owner 挂机时领域永不消失")
+                .defineInRange("maxTicks", 400, 20, 24000);
         B.pop();
 
         // ---------- 血月斩 ----------

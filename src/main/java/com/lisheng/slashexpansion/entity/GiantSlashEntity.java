@@ -116,11 +116,7 @@ public class GiantSlashEntity extends Entity implements IShootable {
 
         if (targets.isEmpty()) return;
 
-        var damageSource = new net.minecraft.world.damagesource.DamageSource(
-            this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                .getHolderOrThrow(DamageTypes.GENERIC),
-            owner
-        );
+        var damageSource = new net.minecraft.world.damagesource.DamageSource(genericHolder(this.level()), owner);
 
         int cooldown = SlashExpansionConfig.Entities.GiantSlash.damageCooldown();
 
@@ -137,6 +133,18 @@ public class GiantSlashEntity extends Entity implements IShootable {
         }
     }
 
+    /** 缓存 GENERIC 伤害类型的 Holder，避免每 tick 查注册表（R7）。 */
+    private static volatile net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType> genericHolderCache;
+
+    private static net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType> genericHolder(net.minecraft.world.level.Level level) {
+        net.minecraft.core.Holder<net.minecraft.world.damagesource.DamageType> holder = genericHolderCache;
+        if (holder == null) {
+            holder = level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.GENERIC);
+            genericHolderCache = holder;
+        }
+        return holder;
+    }
     private void spawnServerParticles() {
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
 

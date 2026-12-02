@@ -39,8 +39,12 @@ public final class VfxDirector {
      * <p>飞剑生成之类的工作属于结算逻辑而不是纯视觉，不能被特效开关或数量上限吞掉，
      * 否则会在人多或者特效关掉时直接丢伤害。</p>
      */
+    /** 结算任务绕过特效上限，但仍有硬上限兜底，防止某个 SA 排队任务失去控制。 */
+    private static final int UNCAPPED_HARD_LIMIT = 512;
+
     public static void scheduleUncapped(ServerLevel level, int delay, Vfx.Effect effect) {
         if (level == null || effect == null) return;
+        if (TASKS.size() >= UNCAPPED_HARD_LIMIT) return;
         TASKS.add(new Task(level, effect, Math.max(0, delay)));
     }
 

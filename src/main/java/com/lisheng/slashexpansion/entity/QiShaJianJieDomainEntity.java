@@ -91,6 +91,11 @@ public class QiShaJianJieDomainEntity extends Entity {
         int interval = Math.max(1, SlashExpansionConfig.Sa.QiShaJianJie.hitInterval());
 
         tickCounter++;
+        if (tickCounter >= SlashExpansionConfig.Sa.QiShaJianJie.maxTicks()) {
+            this.remove(RemovalReason.DISCARDED);
+            return;
+        }
+
         if (tickCounter % interval == 0) {
             if (hitCount >= maxHits) {
                 this.remove(RemovalReason.DISCARDED);
@@ -109,23 +114,7 @@ public class QiShaJianJieDomainEntity extends Entity {
             );
 
             if (!targets.isEmpty()) {
-                @SuppressWarnings("unchecked")
-                Holder<DamageType>[] damageTypeHolders = new Holder[] {
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.GENERIC),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.FALL),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.LIGHTNING_BOLT),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.IN_FIRE),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.WITHER),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.MAGIC),
-                    this.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.ARROW)
-                };
+                Holder<DamageType>[] damageTypeHolders = damageTypeHolders(this.level());
 
                 Holder<DamageType> type = damageTypeHolders[hitCount % damageTypeHolders.length];
                 DamageSource source = new DamageSource(type, owner);
@@ -154,6 +143,31 @@ public class QiShaJianJieDomainEntity extends Entity {
         }
     }
 
+    /** 七种伤害类型的 Holder 缓存（R7）：注册表 Holder 稳定，查一次即可。 */
+    private static volatile Holder<DamageType>[] holderCache;
+
+    @SuppressWarnings("unchecked")
+    private static synchronized Holder<DamageType>[] damageTypeHolders(net.minecraft.world.level.Level level) {
+        if (holderCache == null) {
+            holderCache = new Holder[] {
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.GENERIC),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.FALL),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.LIGHTNING_BOLT),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.IN_FIRE),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.WITHER),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.MAGIC),
+                level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                    .getHolderOrThrow(DamageTypes.ARROW)
+            };
+        }
+        return holderCache;
+    }
     @Override
     protected void defineSynchedData() {}
 
