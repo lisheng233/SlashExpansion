@@ -39,4 +39,10 @@ course-*
 *.out
 # 发布辅助文件
 curseforge-changelog.md
+curseforge-description.md
 slashbladetic-*.jar
+
+# mcmod 百科编辑工作产物
+.tmp-mcmod/
+docs/mcmod/
+moving-villagers-*.jar
