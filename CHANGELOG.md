@@ -8,6 +8,8 @@
   nearby animals and aquatic mobs are harvested (252 player-attack damage each, radius 6 by
   default). Fully optional — without Toxic Sword the mod behaves exactly as before.
   Config: `compat.toxicSwordHarvest` (on by default), `compat.harvestRadius` (0-32).
+  The API deals damage via the standard `playerAttack(player)` source, so SlashBlade
+  kill counts and drops are credited to the player as usual (verified in bytecode).
 
 ### Fixed
 
