@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "PCP",
+    "PPP"
+  ],
+  "key": {
+    "P": { "item": "minecraft:poisonous_potato" },
+    "C": { "item": "slashblade:proudsoul_crystal" }
+  },
+  "result": {
+    "item": "slashblade:proudsoul_sphere",
+    "nbt": {
+      "SpecialAttackType": "slashexpansion:toxic_harvest"
+    }
+  }
+}

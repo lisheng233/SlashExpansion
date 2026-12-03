@@ -93,6 +93,16 @@ public final class SaVfx {
     // 裂空斩
     // ==================================================================
 
+    /** 毒性收割：地面毒雾法阵 + 绿色孢子上升（结算表现，无伤害）。 */
+    public static void toxicHarvest(ServerLevel level, LivingEntity caster, int radius) {
+        Vec3 pos = caster.position();
+        level.sendParticles(ParticleTypes.COMPOSTER,
+                pos.x, pos.y + 0.2, pos.z, 60, radius * 0.6, 0.3, radius * 0.6, 0.02);
+        level.sendParticles(ParticleTypes.SNEEZE,
+                pos.x, pos.y + 0.5, pos.z, 20, radius * 0.4, 0.5, radius * 0.4, 0.05);
+        level.playSound(null, pos.x, pos.y, pos.z,
+                net.minecraft.sounds.SoundEvents.COMPOSTER_FILL, SoundSource.PLAYERS, 1.0F, 0.7F);
+    }
     public static void riftSlash(LivingEntity caster) {
         Level level = caster.level();
         Vec3 eye = caster.getEyePosition();

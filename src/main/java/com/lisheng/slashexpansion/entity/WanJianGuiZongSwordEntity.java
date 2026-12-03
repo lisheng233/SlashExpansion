@@ -76,6 +76,18 @@ public class WanJianGuiZongSwordEntity extends EntityAbstractSummonedSword {
         this.setIsCritical(true);
     }
 
+    /**
+     * 插到地上立即消失（不进入 100 tick 的插地状态），
+     * 避免未命中的剑长时间占着幻影剑并发预算。
+     */
+    @Override
+    protected void onHitBlock(net.minecraft.world.phys.BlockHitResult result) {
+        this.level().playSound(null, this.getX(), this.getY(), this.getZ(),
+                net.minecraft.sounds.SoundEvents.METAL_BREAK,
+                net.minecraft.sounds.SoundSource.PLAYERS, 0.3F, 1.4F);
+        this.remove(Entity.RemovalReason.DISCARDED);
+    }
+
     @Override
     protected void onHitEntity(EntityHitResult result) {
         Entity target = result.getEntity();

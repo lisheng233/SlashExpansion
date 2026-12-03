@@ -73,6 +73,11 @@ public class SlashExpansionSlashArtsRegistry {
             SLASH_ARTS.register("thors_wrath",
                     () -> new SlashArts((e) -> SlashExpansionComboStateRegistry.THORS_WRATH.getId()));
 
+    // ===== 毒性收割（Toxic Sword 联动专属 SA） =====
+    public static final RegistryObject<SlashArts> TOXIC_HARVEST =
+            SLASH_ARTS.register("toxic_harvest",
+                    () -> new SlashArts((e) -> SlashExpansionComboStateRegistry.TOXIC_HARVEST.getId()));
+
     // ===== 不动明王 =====
     public static final RegistryObject<SlashArts> IMMOVABLE_KING =
             SLASH_ARTS.register("immovable_king",
