@@ -46,3 +46,6 @@ slashbladetic-*.jar
 .tmp-mcmod/
 docs/mcmod/
 moving-villagers-*.jar
+
+# 发布流水线临时文件
+.release-*
