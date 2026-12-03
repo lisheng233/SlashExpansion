@@ -4,6 +4,15 @@ English changelog. The 1.20.1 / Forge line keeps its own history in that reposit
 
 ## 2.1 — hardening
 
+### Added
+
+- Optional integration with **Toxic Sword** (by MCdestined): the moment any SA activates,
+  nearby animals and aquatic mobs are harvested. Implemented via reflection because the
+  NeoForge 1.21.1 build of Toxic Sword (1.2.1) does not ship its API yet — with that
+  build installed nothing happens (logged once); once the author ships an API-enabled
+  1.21.1 build the integration activates automatically, no SlashExpansion update needed.
+  Config: `compat.toxicSwordHarvest` (on by default), `compat.harvestRadius` (0-32).
+
 ### Fixed
 
 - **Server freeze from phantom sword entities**, ported from the 1.20.1 line:

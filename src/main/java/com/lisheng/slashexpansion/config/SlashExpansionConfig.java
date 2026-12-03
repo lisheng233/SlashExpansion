@@ -27,6 +27,7 @@ public final class SlashExpansionConfig {
         defineLoot();
         defineRecipes();
         defineVfx();
+        defineCompat();
         SPEC = B.build();
     }
 
@@ -1619,7 +1620,38 @@ public final class SlashExpansionConfig {
         }
     }
 
-    private static void defineVfx() {
+        // ==================================================================
+    // 7. 联动（可选依赖）
+    // ==================================================================
+
+    public static final class Compat {
+        private static ModConfigSpec.BooleanValue toxicSwordHarvest;
+        private static ModConfigSpec.DoubleValue harvestRadius;
+
+        /** 是否启用 Toxic Sword 联动（SA 发动时收割周围的动物与水生生物）。 */
+        public static boolean toxicSwordHarvest() {
+            return toxicSwordHarvest.get();
+        }
+
+        /** 收割半径（格）。API 硬上限 32。 */
+        public static double harvestRadius() {
+            return harvestRadius.get();
+        }
+    }
+
+    private static void defineCompat() {
+        B.comment("与其它模组的联动（全部可选，未安装对应模组时自动停用）")
+                .push("compat");
+
+        Compat.toxicSwordHarvest = B.comment("Toxic Sword 联动：SA 发动时收割周围的动物与水生生物",
+                        "需要安装 Toxic Sword（可选依赖；1.21.1 线需等其提供 API 的版本，未提供时本项无效）")
+                .define("toxicSwordHarvest", true);
+        Compat.harvestRadius = B.comment("收割半径（格），API 硬上限 32")
+                .defineInRange("harvestRadius", 6.0D, 0.0D, 32.0D);
+
+        B.pop();
+    }
+private static void defineVfx() {
         B.comment("SA 的动画特效设置。",
                         "注意：特效只是视觉表现，关闭后 SA 依然会正常造成伤害。",
                         "这些数值都是运行期直接读取的，修改后重新进入世界即可生效（无需重启）。")

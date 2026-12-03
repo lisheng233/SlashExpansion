@@ -1,6 +1,8 @@
 package com.lisheng.slashexpansion.registry;
 
 import com.lisheng.slashexpansion.SlashExpansion;
+import com.lisheng.slashexpansion.compat.ToxicSwordCompat;
+import com.lisheng.slashexpansion.config.SlashExpansionConfig;
 import com.lisheng.slashexpansion.specialattack.BloodMoonSlash;
 import com.lisheng.slashexpansion.specialattack.FrostDomain;
 import com.lisheng.slashexpansion.specialattack.GengJinJianJue;
@@ -19,6 +21,7 @@ import mods.flammpfeil.slashblade.init.DefaultResources;
 import mods.flammpfeil.slashblade.registry.combo.ComboState;
 import mods.flammpfeil.slashblade.util.AttackManager;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -83,6 +86,10 @@ public class SlashExpansionComboStateRegistry {
                 .build());
 
         Consumer<LivingEntity> tick = entity -> {
+            // Toxic Sword 联动（可选依赖）：SA 生效那一刻收割周围的动物与水生生物
+            if (entity instanceof Player player) {
+                ToxicSwordCompat.harvest(player, SlashExpansionConfig.Compat.harvestRadius());
+            }
             float damage = DamageCalculator.calculateDamage(entity, entity.getMainHandItem());
             action.run(entity, damage);
         };

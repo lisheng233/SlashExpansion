@@ -37,3 +37,11 @@ versionRange="${slashblade_version_range}"
 mandatory=true
 ordering="AFTER"
 side="BOTH"
+
+# Toxic Sword 联动（可选依赖，来自 MCdestined 的提案）
+[[dependencies.${mod_id}]]
+    modId="toxicsword"
+    mandatory=false
+    versionRange="[1.2.0,)"
+    ordering="NONE"
+    side="BOTH"
