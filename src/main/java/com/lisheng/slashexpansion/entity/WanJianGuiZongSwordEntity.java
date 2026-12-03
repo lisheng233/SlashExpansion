@@ -68,6 +68,13 @@ public class WanJianGuiZongSwordEntity extends EntityAbstractSummonedSword {
         return new Vec3(v.x, v.y, v.z);
     }
 
+    @Override
+    public void tick() {
+        super.tick();
+        if (!this.level().isClientSide() && this.tickCount % 20 == 0) {
+        }
+    }
+
     public void fireAt(LivingEntity target) {
         Vec3 targetPos = target.getEyePosition();
         Vec3 startPos = this.position();
