@@ -13,6 +13,7 @@ import com.lisheng.slashexpansion.specialattack.QiShaJianJie;
 import com.lisheng.slashexpansion.specialattack.RiftSlash;
 import com.lisheng.slashexpansion.specialattack.Senbonzakura;
 import com.lisheng.slashexpansion.specialattack.ThorsWrath;
+import com.lisheng.slashexpansion.specialattack.ToxicHarvest;
 import com.lisheng.slashexpansion.specialattack.WanJianGuiZong;
 import com.lisheng.slashexpansion.specialattack.ZhanTianBaJianShu;
 import com.lisheng.slashexpansion.util.DamageCalculator;
@@ -54,6 +55,8 @@ public class SlashExpansionComboStateRegistry {
             slash("rift_slash", (e, d) -> RiftSlash.doSlash(e, false, d));
     public static final DeferredHolder<ComboState, ComboState> FROST_DOMAIN =
             slash("frost_domain", (e, d) -> FrostDomain.doSlash(e, false, d));
+    public static final DeferredHolder<ComboState, ComboState> TOXIC_HARVEST =
+            slash("toxic_harvest", (e, d) -> ToxicHarvest.doSlash(e, false, d));
     public static final DeferredHolder<ComboState, ComboState> INFERNO =
             slash("inferno", (e, d) -> Inferno.doSlash(e, false, d));
     public static final DeferredHolder<ComboState, ComboState> ZHAN_TIAN_BA_JIAN_SHU =

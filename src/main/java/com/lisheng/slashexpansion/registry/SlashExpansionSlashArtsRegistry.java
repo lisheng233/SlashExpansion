@@ -24,6 +24,7 @@ public class SlashExpansionSlashArtsRegistry {
     public static final DeferredHolder<SlashArts, SlashArts> QI_SHA_JIAN_JIE = arts("qi_sha_jian_jie", SlashExpansionComboStateRegistry.QI_SHA_JIAN_JIE);
     public static final DeferredHolder<SlashArts, SlashArts> BLOOD_MOON_SLASH = arts("blood_moon_slash", SlashExpansionComboStateRegistry.BLOOD_MOON_SLASH);
     public static final DeferredHolder<SlashArts, SlashArts> THORS_WRATH = arts("thors_wrath", SlashExpansionComboStateRegistry.THORS_WRATH);
+    public static final DeferredHolder<SlashArts, SlashArts> TOXIC_HARVEST = arts("toxic_harvest", SlashExpansionComboStateRegistry.TOXIC_HARVEST);
     public static final DeferredHolder<SlashArts, SlashArts> IMMOVABLE_KING = arts("immovable_king", SlashExpansionComboStateRegistry.IMMOVABLE_KING);
 
     private static DeferredHolder<SlashArts, SlashArts> arts(String id, DeferredHolder<ComboState, ComboState> combo) {

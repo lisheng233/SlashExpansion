@@ -162,6 +162,16 @@ public final class SlashExpansionConfig {
             }
         }
 
+        /** 毒性收割（Toxic Sword 联动 SA）。 */
+        public static final class ToxicHarvest {
+            private static ModConfigSpec.IntValue radius;
+
+            /** 收割半径（格）。API 硬上限 32。 */
+            public static int radius() {
+                return radius.get();
+            }
+        }
+
         public static final class FrostDomain {
             private static ModConfigSpec.DoubleValue damageMultiplier;
             private static ModConfigSpec.IntValue radius;
@@ -473,6 +483,9 @@ public final class SlashExpansionConfig {
 
         // ---------- 冰霜领域 ----------
         B.comment("冰霜领域：范围冻结并施加负面效果").push("frost_domain");
+        Sa.ToxicHarvest.radius = B.comment("毒性收割半径（格）。API 硬上限 32",
+                        "本 SA 无索敌要求，空放也会收割周围的动物与水生生物（联动 Toxic Sword）")
+                .defineInRange("radius", 8, 1, 32);
         Sa.FrostDomain.damageMultiplier = B.comment("伤害系数")
                 .defineInRange("damageMultiplier", 0.8D, 0.0D, 1000.0D);
         Sa.FrostDomain.radius = B.comment("作用半径（格）")
