@@ -2,6 +2,7 @@ package com.lisheng.slashexpansion.specialattack;
 
 import com.lisheng.slashexpansion.config.SlashExpansionConfig;
 import com.lisheng.slashexpansion.entity.SenbonzakuraSwordEntity;
+import com.lisheng.slashexpansion.entity.WanJianGuiZongSwordEntity;
 import com.lisheng.slashexpansion.registry.SlashExpansionEntities;
 import com.lisheng.slashexpansion.vfx.SaVfx;
 import com.lisheng.slashexpansion.vfx.Vfx;
@@ -54,6 +55,11 @@ public class Senbonzakura {
 
     private static void spawnPetalBlade(Level world, LivingEntity owner, LivingEntity target,
                                         float damage, boolean critical, float speed) {
+        // 并发预算：存活幻影剑达到上限时跳过生成
+        if (WanJianGuiZongSwordEntity.overCap(world, SlashExpansionConfig.Entities.GiantSlash.phantomSwordCap())) {
+            return;
+        }
+
         SenbonzakuraSwordEntity sword = new SenbonzakuraSwordEntity(
                 SlashExpansionEntities.SENBONZAKURA_SWORD.get(), world);
 

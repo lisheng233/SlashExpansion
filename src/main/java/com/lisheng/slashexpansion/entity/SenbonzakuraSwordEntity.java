@@ -18,16 +18,6 @@ public class SenbonzakuraSwordEntity extends EntityAbstractSummonedSword {
     }
 
     @Override
-    public void tick() {
-        super.tick();
-        if (this.level() instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ParticleTypes.CHERRY_LEAVES,
-                this.getX(), this.getY(), this.getZ(),
-                2, 0.2, 0.2, 0.2, 0.1);
-        }
-    }
-
-    @Override
     protected void onHitEntity(EntityHitResult result) {
         if (this.level() instanceof ServerLevel serverLevel) {
             serverLevel.sendParticles(ParticleTypes.CHERRY_LEAVES,

@@ -12,8 +12,10 @@ import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.fml.common.Mod;
 
 import java.util.List;
@@ -79,7 +81,23 @@ public class ThorsWrath {
         }
     }
 
-    /** 麻痹期间禁止目标攻击。 */
+    /** 每 30 秒清理一次过期/失效的麻痹记录，防止被麻痹的生物死亡后条目泄漏。 */
+    @SubscribeEvent
+    public static void onServerTick(ServerTickEvent.Post event) {
+        if (PARALYZED_UNTIL.isEmpty()) return;
+        if (event.getServer().getTickCount() % 600 != 0) return;
+
+        long now = event.getServer().getTickCount();
+        PARALYZED_UNTIL.entrySet().removeIf(entry -> entry.getValue() <= now);
+    }
+
+    /** 被麻痹的目标死亡时立即移除记录。 */
+    @SubscribeEvent
+    public static void onTargetDeath(LivingDeathEvent event) {
+        PARALYZED_UNTIL.remove(event.getEntity().getUUID());
+    }
+
+    /** 麻痹期间禁止目标攻击。*/
     @SubscribeEvent
     public static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
         if (!SlashExpansionConfig.Sa.ThorsWrath.disableAttacks()) return;

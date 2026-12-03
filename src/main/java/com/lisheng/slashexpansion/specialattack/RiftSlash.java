@@ -1,6 +1,7 @@
 package com.lisheng.slashexpansion.specialattack;
 
 import com.lisheng.slashexpansion.config.SlashExpansionConfig;
+import com.lisheng.slashexpansion.vfx.Vfx;
 import mods.flammpfeil.slashblade.RegistryEvents;
 import mods.flammpfeil.slashblade.entity.EntityDrive;
 import mods.flammpfeil.slashblade.util.KnockBacks;
@@ -50,19 +51,23 @@ public class RiftSlash {
         double attack = Math.max(1.0D, player.getAttributeValue(Attributes.ATTACK_DAMAGE));
         float driveCoefficient = (float) (finalDamage / attack);
 
+        // 逐刻生成：数量大时避免同一 tick 出现大量射线检测实体
         for (int i = 0; i < count; i++) {
-            float angle = i * angleStep;
-            EntityDrive drive = new EntityDrive(RegistryEvents.Drive, player.level());
+            final float angle = i * angleStep;
+            Vfx.playUncapped(player.level(), i, (level, age) -> {
+                EntityDrive drive = new EntityDrive(RegistryEvents.Drive, level);
 
-            Vec3 dir = VectorHelper.getVectorForRotation(0, player.getYRot() + angle);
-            drive.setPos(player.getX(), player.getY() + 0.5, player.getZ());
-            drive.setOwner(player);
-            drive.setDamage(driveCoefficient);
-            drive.setIsCritical(critical);
-            drive.setKnockBack(KnockBacks.toss);
+                Vec3 dir = VectorHelper.getVectorForRotation(0, player.getYRot() + angle);
+                drive.setPos(player.getX(), player.getY() + 0.5, player.getZ());
+                drive.setOwner(player);
+                drive.setDamage(driveCoefficient);
+                drive.setIsCritical(critical);
+                drive.setKnockBack(KnockBacks.toss);
 
-            drive.shoot(dir.x, dir.y, dir.z, speed, 0.3f);
-            player.level().addFreshEntity(drive);
+                drive.shoot(dir.x, dir.y, dir.z, speed, 0.3f);
+                level.addFreshEntity(drive);
+                return false;
+            });
         }
     }
 }

@@ -31,8 +31,12 @@ public final class VfxDirector {
     }
 
     /** 结算类任务（例如按时生成飞剑），不受特效开关与数量上限影响。 */
+    /** 结算任务绕过特效上限，但仍有硬上限兜底，防止某个 SA 排队任务失去控制。 */
+    private static final int UNCAPPED_HARD_LIMIT = 512;
+
     public static void scheduleUncapped(ServerLevel level, int delay, Vfx.Effect effect) {
         if (level == null || effect == null) return;
+        if (TASKS.size() >= UNCAPPED_HARD_LIMIT) return;
         TASKS.add(new Task(level, effect, Math.max(0, delay)));
     }
 

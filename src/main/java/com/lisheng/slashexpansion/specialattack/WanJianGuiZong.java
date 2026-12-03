@@ -65,6 +65,11 @@ public class WanJianGuiZong {
 
     private static void spawnSword(Level world, LivingEntity owner, LivingEntity target,
                                    float damage, boolean critical, float speed) {
+        // 并发预算：存活幻影剑达到上限时跳过生成，防止 TPS 被射线检测吃光
+        if (WanJianGuiZongSwordEntity.overCap(world, SlashExpansionConfig.Entities.GiantSlash.phantomSwordCap())) {
+            return;
+        }
+
         WanJianGuiZongSwordEntity sword = new WanJianGuiZongSwordEntity(
                 SlashExpansionEntities.WAN_JIAN_SWORD.get(), world);
 
