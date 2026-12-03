@@ -2,6 +2,25 @@
 
 English changelog. The 1.20.1 / Forge line keeps its own history in that repository.
 
+## 2.1 — hardening
+
+### Fixed
+
+- **Server freeze from phantom sword entities**, ported from the 1.20.1 line:
+  concurrent budget for summoned blades (`entities.giant_slash.phantomSwordCap`,
+  default 64, reconciled against live entities), `maxSwords` range narrowed to 256,
+  Senbonzakura no longer streams 2 particle packets per blade per tick.
+- Rift Slash: `bladeCount` range narrowed 1-360 to 1-64 and the ring now spawns one
+  blade per tick.
+- Thor's Wrath: paralysis records are cleaned up (expired purged every 30s, removed
+  when the target dies).
+- Qi Sha Jian Jie: new `maxTicks` config (default 400) — the domain no longer lives
+  forever while the owner idles nearby.
+- VFX scheduler: uncapped (gameplay) tasks now have a hard limit of 512 queued tasks.
+- Damage-type registry lookups cached instead of queried every tick.
+
+English changelog. The 1.20.1 / Forge line keeps its own history in that repository.
+
 ## 2.0.0 — Minecraft 1.21.1 · NeoForge
 
 First release of SlashExpansion for **Minecraft 1.21.1 / NeoForge 21.1.249**, built against
