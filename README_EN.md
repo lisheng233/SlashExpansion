@@ -4,7 +4,7 @@
 
 # SlashExpansion
 
-**12 new Special Attacks and 12 new Special Effects for SlashBlade: Resharped**
+**12 new Special Attacks and 12 new Special Effects for SlashBlade: Resharped, plus 1 integration-exclusive SA**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-f16436?style=flat-square)](https://neoforged.net/)
@@ -96,6 +96,7 @@
 | Minecraft | **1.21.1** |
 | NeoForge | **21.1.249 or newer** |
 | [SlashBlade: Resharped](https://www.curseforge.com/minecraft/mc-mods/slashblade-resharped) | **2.1.9-1.21.1** |
+| [Toxic Sword](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword) (optional) | 1.3.0+ (enables Toxic Harvest) |
 
 1. Install NeoForge for your Minecraft version.
 2. Drop **SlashBlade: Resharped** and this mod into your `mods/` folder.
@@ -121,6 +122,14 @@
 | **Blood Moon Slash** | Consumes 30% of current health to deal base damage plus health converted into damage (scales with refine, ignores armor) in an 8-block cone | Base + converted | Nether Fortress 10% |
 | **Thor's Wrath** | 7 lightning bolts strike random enemies within 20 blocks, 120% damage and 3s paralysis each | 120% × 7 | Bastion Treasure 12% |
 | **Immovable King** | 3s of total damage immunity while rooted, then 200% damage and knockback in a 10-block radius | 200% | Bastion Treasure 8% |
+
+### Integration-exclusive SA: Toxic Harvest
+
+| SA | Effect | Acquisition |
+| :--- | :--- | :--- |
+| **Toxic Harvest** | Harvests animals and aquatic mobs around the caster (8 blocks by default), 252 player-attack damage each. **No target lock required - works when released without enemies**; monsters are unaffected, and your pets, teammates and owned animals are skipped | **Crafting**: 8 poisonous potatoes + 1 proud soul crystal -> a proud soul sphere carrying this SA (never appears in chests) |
+
+> Requires [Toxic Sword 1.3.0+](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword) (optional dependency, by MCdestined). Without Toxic Sword the SA deals no damage and the mod works as usual. |
 
 **How damage is calculated**
 

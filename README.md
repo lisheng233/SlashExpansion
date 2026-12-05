@@ -4,7 +4,7 @@
 
 # SlashExpansion
 
-**为「拔刀剑：重锋」追加 12 种 SA 与 12 种 SE**
+**为「拔刀剑：重锋」追加 12 种 SA 与 12 种 SE，另有 1 种联动专属 SA**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat-square)](https://www.minecraft.net/)
 [![NeoForge](https://img.shields.io/badge/NeoForge-21.1.x-f16436?style=flat-square)](https://neoforged.net/)
@@ -96,6 +96,7 @@
 | Minecraft | **1.21.1** |
 | NeoForge | **21.1.249 或更高** |
 | [拔刀剑：重锋](https://www.curseforge.com/minecraft/mc-mods/slashblade-resharped) | **2.1.9-1.21.1** |
+| [Toxic Sword](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword)（可选） | 1.3.0+（联动「毒性收割」） |
 
 1. 安装对应版本的 NeoForge。
 2. 把 **拔刀剑：重锋** 和本模组的 jar 一起放进 `mods/` 文件夹。
@@ -121,6 +122,14 @@
 | **血月斩** | 消耗自身 30% 当前生命，对前方 8 格造成「基础伤害 + 消耗生命兑换的伤害」 | 基础 + 兑换 | 下界要塞 10% |
 | **雷神之怒** | 对 20 格内随机敌人降下 7 道闪电，每道 120% 伤害并麻痹 3 秒 | 120% × 7 | 堡垒遗迹 12% |
 | **不动明王** | 3 秒内免疫所有伤害但无法移动，结束后对 10 格范围造成 200% 伤害并击退 | 200% | 堡垒遗迹 8% |
+
+### 联动专属 SA：毒性收割（Toxic Harvest）
+
+| SA | 效果 | 获取 |
+| :--- | :--- | :--- |
+| **毒性收割** | 收割施法者周围（默认 8 格）的动物与水生生物，每只受 252 点玩家攻击伤害。**无需锁定敌人，空放也生效**；怪物不受影响，你自己的宠物、同队生物、有主动物会被跳过 | **合成**：毒马铃薯 ×8 + 耀魂结晶 ×1 → 带此 SA 的耀魂宝珠（不出现在宝箱里） |
+
+> 需要 [Toxic Sword 1.3.0+](https://www.curseforge.com/minecraft/mc-mods/poisonous-potato-sword)（可选依赖，由 MCdestined 开发）。未安装时该 SA 无伤害效果，模组照常运作。
 
 **伤害是怎么算的**
 
