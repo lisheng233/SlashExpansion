@@ -12,6 +12,8 @@ English changelog. The 1.20.1 / Forge line keeps its own history in that reposit
   build installed nothing happens (logged once); once the author ships an API-enabled
   1.21.1 build the integration activates automatically, no SlashExpansion update needed.
   Config: `compat.toxicSwordHarvest` (on by default), `compat.harvestRadius` (0-32).
+  Verified against Toxic Sword NeoForge 1.3.0 via FakePlayer acceptance: 3 cows
+  harvested on a target-less release, zombie and owned tamed wolf unharmed.
 
 ### Fixed
 
